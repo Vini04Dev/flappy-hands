@@ -1,0 +1,2 @@
+mediapipe>=1.5,<2
+pygame-ce>=2.5,<3
