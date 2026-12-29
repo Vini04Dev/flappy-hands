@@ -60,6 +60,7 @@ class Jogo:
         self.foco = "jogar"
         self.cursor = Cursor()
         self._sobra = 0
+        self._pedido = Comandos()
         self._na_lateral = None  # o que a lateral mostra agora
 
     @property
@@ -201,7 +202,7 @@ class Jogo:
         self._mudar("voando")
 
     def _mudar(self, estado):
-        self.estado, self.no_estado, self._sobra = estado, 0, 0
+        self.estado, self.no_estado, self._sobra, self._pedido = estado, 0, 0, Comandos()
         self.foco = {"loja": "ima", "pausa": "continuar"}.get(estado, "jogar")
 
     # ---------- Tempo ----------
@@ -213,10 +214,14 @@ class Jogo:
             return
         if self.estado == "voando":
             self._sobra += dt
+            # Acima de 120 Hz há quadros sem passo: o que foi pedido neles espera o próximo
+            self._pedido.bater |= comandos.bater
+            self._pedido.investir |= comandos.investir
+            self._pedido.planar = comandos.planar
             while self._sobra >= PASSO and self.estado == "voando":
                 self._sobra -= PASSO
-                self.mundo.passo(PASSO, comandos)
-                comandos.bater = comandos.investir = False  # valem para um passo só
+                self.mundo.passo(PASSO, self._pedido)
+                self._pedido.bater = self._pedido.investir = False  # valem para um passo só
                 self._reagir()
         self.tremor = max(0, self.tremor - dt)
         for p in self.particulas:

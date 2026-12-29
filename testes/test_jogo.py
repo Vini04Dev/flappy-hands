@@ -10,6 +10,7 @@ import pygame
 
 from flappy.camera import Visao
 from flappy.jogo import Jogo
+from flappy.mundo import Comandos
 
 
 class CameraFalsa:
@@ -76,6 +77,18 @@ class Telas(unittest.TestCase):
         self.jogo.apertar("pausa")
         self.jogo.apertar("jogar")
         self.assertEqual((self.jogo.progresso.dinheiro, self.jogo.progresso.recorde), (5, 7))
+
+    def test_em_monitor_rapido_nenhuma_batida_se_perde(self):
+        for hz in (60, 120, 144, 165, 240, 360):
+            self.jogo.comecar()
+            batidas = 0
+            for _ in range(20):
+                self.jogo.mundo.y, self.jogo.mundo.vy = 300, 100
+                self.jogo.atualizar(1 / hz, Comandos(bater=True))
+                for _ in range(3):
+                    self.jogo.atualizar(1 / hz, Comandos())
+                batidas += self.jogo.mundo.vy < 0
+            self.assertEqual(batidas, 20, f"{hz} Hz")
 
     def test_no_voo_o_clique_nao_faz_nada(self):
         self.jogo.comecar()
