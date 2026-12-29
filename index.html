@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Flappy Hands</title>
+    <meta name="description" content="Flappy Bird em Python, jogável no navegador com mouse e teclado." />
+    <link rel="icon" href="flappy/artes/yellowbird-midflap.png" />
+    <link rel="stylesheet" href="web/estilo.css" />
+    <script type="module" src="web/jogar.js"></script>
+  </head>
+  <body>
+    <canvas id="canvas" tabindex="0" aria-label="Flappy Hands"></canvas>
+    <main class="capa">
+      <img src="flappy/artes/yellowbird-midflap.png" alt="" width="102" height="72" />
+      <h1>Flappy Hands</h1>
+      <p>No computador, você joga com a mão na frente da webcam. Aqui, com mouse e teclado.</p>
+      <button class="jogar" type="button" disabled>Carregando</button>
+      <dl>
+        <div><dt>Espaço ou clique</dt><dd>Voar</dd></div>
+        <div><dt>Shift</dt><dd>Planar</dd></div>
+        <div><dt>X</dt><dd>Investir</dd></div>
+        <div><dt>P</dt><dd>Pausar</dd></div>
+        <div><dt>M</dt><dd>Som</dd></div>
+      </dl>
+      <a href="https://github.com/Vini04Dev/flappy-hands">Ver o código</a>
+    </main>
+    <div class="toque" aria-hidden="true">
+      <button type="button" data-codigo="ShiftLeft" data-tecla="Shift" data-numero="16">Planar</button>
+      <button type="button" data-codigo="KeyX" data-tecla="x" data-numero="88">Investir</button>
+    </div>
+  </body>
+</html>

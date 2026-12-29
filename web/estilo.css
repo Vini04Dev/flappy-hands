@@ -1,0 +1,128 @@
+:root {
+  --ceu: #4ec0ca;
+  --palha: #ded895;
+  --marrom: #553006;
+  --laranja: #e6611d;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--ceu);
+  color: var(--marrom);
+  font: 600 17px/1.5 ui-rounded, "Segoe UI", system-ui, sans-serif;
+}
+/* o jogo desenha em altura fixa; o navegador amplia sem borrar os pixels */
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100% !important;
+  height: min(100%, 100vw * 700 / 600) !important; /* em pé, a tela mais estreita do jogo é 600 x 700 */
+  margin: auto;
+  image-rendering: pixelated;
+  outline: none;
+  touch-action: none;
+}
+.jogando {
+  background: linear-gradient(var(--ceu) 50%, var(--palha) 50%);
+}
+body:not(.jogando) canvas {
+  visibility: hidden;
+}
+.capa {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-content: safe center;
+  justify-items: center;
+  gap: 18px;
+  padding: 24px;
+  overflow: auto;
+  text-align: center;
+  background: linear-gradient(var(--ceu) 78%, #73bf2e 78% 80%, var(--palha) 80%);
+}
+.capa[hidden] {
+  display: none;
+}
+.capa img {
+  image-rendering: pixelated;
+}
+h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(42px, 8vw, 88px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-shadow: 0 5px 0 var(--marrom);
+}
+p {
+  max-width: 36ch;
+  margin: 0;
+}
+.jogar,
+.toque button {
+  border: 4px solid var(--marrom);
+  border-radius: 10px;
+  background: var(--laranja);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.jogar {
+  min-width: 210px;
+  padding: 14px 30px;
+  font-size: 22px;
+}
+.jogar:disabled {
+  background: #9a8f63;
+  cursor: progress;
+}
+.jogar:focus-visible,
+a:focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: 3px;
+}
+dl {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
+}
+dl div {
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: var(--palha);
+}
+dt {
+  font-size: 14px;
+}
+dd {
+  margin: 0;
+  font-weight: 800;
+}
+a {
+  color: inherit;
+}
+.toque {
+  display: none;
+}
+@media (hover: none) {
+  .jogando .toque {
+    position: fixed;
+    inset: auto 16px calc(16px + env(safe-area-inset-bottom));
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  .toque button {
+    padding: 14px 18px;
+    pointer-events: auto;
+    touch-action: none;
+    user-select: none;
+  }
+}
