@@ -43,9 +43,8 @@ class Desenho:
 
     def __init__(self):
         self.tela = None
-        self.fundo = pygame.transform.scale(self._abrir("background-day"), (ALTURA * 288 // 512, ALTURA))
-        base = self._abrir("base")
-        self.chao = pygame.transform.scale(base, (336, ALTURA_PAINEL))
+        self.fundo = pygame.transform.scale(self._abrir("background-day", 0), (ALTURA * 288 // 512, ALTURA))
+        self.chao = pygame.transform.scale(self._abrir("base", 0), (336, ALTURA_PAINEL))
         self.passaro = [self._abrir(f"yellowbird-{p}flap") for p in ("up", "mid", "down")]
         self.cano = pygame.transform.scale(self._abrir("pipe"), (LARGURA_CANO, CHAO))
         self.cano_invertido = pygame.transform.flip(self.cano, False, True)
@@ -59,9 +58,10 @@ class Desenho:
         self._textos = {}
 
     @staticmethod
-    def _abrir(nome):
+    def _abrir(nome, transparencia=pygame.SRCALPHA):
+        """Sem transparência, a imagem é copiada direto, bem mais rápido: serve para o fundo e o chão."""
         imagem = pygame.image.load(ARTES / f"{nome}.png")
-        pronta = pygame.Surface(imagem.size, pygame.SRCALPHA)
+        pronta = pygame.Surface(imagem.size, transparencia, 32)
         pronta.blit(imagem, (0, 0))
         return pronta
 

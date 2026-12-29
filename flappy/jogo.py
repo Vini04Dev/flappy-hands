@@ -293,20 +293,26 @@ class Jogo:
         self.desenho.lateral(self.janela.lateral, self.camera, *resto[1:])
         self.janela.lateral_nova = True
 
+    def quadro(self, dt):
+        """Um quadro inteiro. Devolve False quando é para sair."""
+        comandos = self.ler_entrada(dt)
+        if comandos is None:
+            return False
+        self.atualizar(dt, comandos)
+        self.desenhar()
+        self.janela.mostrar()
+        return True
+
     def rodar(self):
         antes = time.perf_counter()
         relogio = pygame.time.Clock()
+        continuar = True
         try:
-            while True:
+            while continuar:
                 relogio.tick(120)
                 agora = time.perf_counter()
                 dt, antes = min(0.05, agora - antes), agora
-                comandos = self.ler_entrada(dt)
-                if comandos is None:
-                    return
-                self.atualizar(dt, comandos)
-                self.desenhar()
-                self.janela.mostrar()
+                continuar = self.quadro(dt)
         finally:
             if self.estado in ("voando", "pausa"):  # fechou no meio: o que já ganhou não se perde
                 self._guardar_partida()
