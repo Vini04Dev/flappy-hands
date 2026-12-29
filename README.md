@@ -4,6 +4,8 @@ Flappy Bird played with your hand in front of the webcam. MediaPipe tracks 21 po
 
 <img src="docs/gameplay.gif" width="560" alt="Gameplay in keyboard mode: the shop, then the bird collects coins and uses the turbo to destroy three pipes">
 
+**[Play in the browser](https://vini04dev.github.io/flappy-hands/)** with mouse and keyboard, no camera needed.
+
 ## How to play
 
 | Gesture | Action | Keyboard |
@@ -57,6 +59,7 @@ The video is processed on your computer. Nothing is recorded or sent anywhere.
 - **Quick pinches all count.** The reader follows the back-and-forth of the fingers instead of waiting for them to fully open. The fist has to last a few frames, so a pinch is not mistaken for it.
 - **The hand as a mouse.** The cursor follows how far the hand moves, measured in palms, so it works anywhere in the image. A click needs the index finger to bend: when the hand just moves, the finger looks shorter but stays straight. A [One Euro filter](https://gery.casiez.net/1euro/) removes the jitter without adding lag.
 - **The camera never freezes the game.** Capture and detection run in their own thread, while the physics advances in fixed steps.
+- **The same code runs in the browser.** [Pyodide](https://pyodide.org) runs Python and pygame-ce in WebAssembly. Only the window is replaced, and progress goes to the browser's storage.
 - **Rules are independent of the screen.** Physics, pipes and energy are tested without opening a window.
 
 | File | Contents |
@@ -69,6 +72,7 @@ The video is processed on your computer. Nothing is recorded or sent anywhere.
 | `flappy/loja.py` | Skills, prices and saved progress |
 | `flappy/janela.py` | Window that adapts to any screen |
 | `flappy/jogo.py` | Main loop |
+| `index.html`, `web/` | Browser version |
 
 ## Background and credits
 
