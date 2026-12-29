@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#4ec0ca" />
     <title>Flappy Hands</title>
     <meta name="description" content="Flappy Bird em Python, jogável no navegador com mouse e teclado." />
     <link rel="icon" href="flappy/artes/yellowbird-midflap.png" />
@@ -11,19 +12,15 @@
   </head>
   <body>
     <canvas id="canvas" tabindex="0" aria-label="Flappy Hands"></canvas>
-    <main class="capa">
-      <img src="flappy/artes/yellowbird-midflap.png" alt="" width="102" height="72" />
-      <h1>Flappy Hands</h1>
-      <p>No computador, você joga com a mão na frente da webcam. Aqui, com mouse e teclado.</p>
-      <button class="jogar" type="button" disabled>Carregando</button>
-      <dl>
-        <div><dt>Espaço ou clique</dt><dd>Voar</dd></div>
-        <div><dt>Shift</dt><dd>Planar</dd></div>
-        <div><dt>X</dt><dd>Investir</dd></div>
-        <div><dt>P</dt><dd>Pausar</dd></div>
-        <div><dt>M</dt><dd>Som</dd></div>
-      </dl>
-      <a href="https://github.com/Vini04Dev/flappy-hands">Ver o código</a>
+    <!-- Enquanto o Python carrega: o mesmo cenário do jogo, nas mesmas medidas -->
+    <main class="abertura" role="status" aria-label="Flappy Hands, carregando">
+      <div class="ceu"></div>
+      <img class="flappy" src="web/flappy.png" alt="" />
+      <img class="hands" src="web/hands.png" alt="" />
+      <div class="passaro"></div>
+      <div class="chao"></div>
+      <img class="aviso" src="web/carregando.png" alt="" />
+      <div class="barra"><i></i></div>
     </main>
     <div class="toque" aria-hidden="true">
       <button type="button" data-codigo="ShiftLeft" data-tecla="Shift" data-numero="16">Planar</button>

@@ -7,8 +7,17 @@ const ARTES = [
   'maos/aberta', 'maos/apontar', 'maos/pinca', 'maos/punho'
 ];
 const canvas = document.querySelector('canvas');
-const capa = document.querySelector('.capa');
-const botao = document.querySelector('.jogar');
+const barra = document.querySelector('.barra');
+
+// A barra anda conforme cada parte chega
+let chegaram = 0;
+const partes = 3 + MODULOS.length + ARTES.length + 2;
+function contar(espera) {
+  return espera.then(valor => {
+    barra.style.setProperty('--pronto', ++chegaram / partes);
+    return valor;
+  });
+}
 
 async function baixar(python, origem, destino) {
   const resposta = await fetch(origem);
@@ -17,13 +26,14 @@ async function baixar(python, origem, destino) {
 }
 
 async function preparar() {
-  const python = await loadPyodide();
+  const python = await contar(loadPyodide());
   python.FS.mkdirTree('/jogo/flappy/artes/maos');
   await Promise.all([
-    python.loadPackage(['numpy', 'pygame-ce']),
-    ...MODULOS.map(nome => baixar(python, `flappy/${nome}.py`, `/jogo/flappy/${nome}.py`)),
-    ...ARTES.map(nome => baixar(python, `flappy/artes/${nome}.png`, `/jogo/flappy/artes/${nome}.png`)),
-    ...['janela', 'inicio'].map(nome => baixar(python, `web/${nome}.py`, `/jogo/${nome}.py`))
+    contar(python.loadPackage('numpy')),
+    contar(python.loadPackage('pygame-ce')),
+    ...MODULOS.map(nome => contar(baixar(python, `flappy/${nome}.py`, `/jogo/flappy/${nome}.py`))),
+    ...ARTES.map(nome => contar(baixar(python, `flappy/artes/${nome}.png`, `/jogo/flappy/artes/${nome}.png`))),
+    ...['janela', 'inicio'].map(nome => contar(baixar(python, `web/${nome}.py`, `/jogo/${nome}.py`)))
   ]);
   python.canvas.setCanvas2D(canvas);
   python.runPython('import sys; sys.path.insert(0, "/jogo")');
@@ -41,7 +51,6 @@ function jogar(python) {
   requestAnimationFrame(quadro);
   addEventListener('resize', () => jogo.redimensionar());
   document.addEventListener('visibilitychange', () => document.hidden && jogo.pausar());
-  capa.hidden = true;
   document.body.classList.add('jogando');
   canvas.focus();
 }
@@ -58,12 +67,9 @@ for (const tecla of document.querySelectorAll('[data-codigo]')) {
 }
 
 try {
-  const python = await preparar();
-  botao.disabled = false;
-  botao.textContent = 'Jogar';
-  // O clique também libera o som, que o navegador bloqueia antes disso.
-  botao.addEventListener('click', () => jogar(python), { once: true });
+  // O menu do jogo aparece direto no lugar da abertura
+  jogar(await preparar());
 } catch (erro) {
   console.error(erro);
-  botao.textContent = 'Não carregou. Atualize a página';
+  document.querySelector('.aviso').src = 'web/falhou.png';
 }

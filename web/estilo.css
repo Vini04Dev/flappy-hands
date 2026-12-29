@@ -1,8 +1,15 @@
+/* --u é uma unidade do jogo na tela: ele tem 700 de altura e, em pé, 600 de largura no mínimo. */
 :root {
   --ceu: #4ec0ca;
   --palha: #ded895;
   --marrom: #553006;
   --laranja: #e6611d;
+  --u: calc(min(100vh, 100vw * 700 / 600) / 700);
+}
+@supports (height: 100dvh) {
+  :root {
+    --u: calc(min(100dvh, 100vw * 700 / 600) / 700);
+  }
 }
 * {
   box-sizing: border-box;
@@ -12,102 +19,128 @@ body {
   height: 100%;
   margin: 0;
   overflow: hidden;
-  background: var(--ceu);
-  color: var(--marrom);
-  font: 600 17px/1.5 ui-rounded, "Segoe UI", system-ui, sans-serif;
+  background: linear-gradient(var(--ceu) 50%, var(--palha) 50%);
 }
-/* o jogo desenha em altura fixa; o navegador amplia sem borrar os pixels */
-canvas {
+canvas,
+.abertura {
   position: fixed;
   inset: 0;
   width: 100% !important;
-  height: min(100%, 100vw * 700 / 600) !important; /* em pé, a tela mais estreita do jogo é 600 x 700 */
+  height: calc(700 * var(--u)) !important;
   margin: auto;
   image-rendering: pixelated;
+}
+canvas {
   outline: none;
   touch-action: none;
 }
-.jogando {
-  background: linear-gradient(var(--ceu) 50%, var(--palha) 50%);
+
+/* ---------- Abertura, nas medidas do jogo ---------- */
+.abertura {
+  overflow: hidden;
+  background: var(--ceu);
+  transition: opacity 0.35s;
 }
-body:not(.jogando) canvas {
+.jogando .abertura {
+  opacity: 0;
   visibility: hidden;
+  transition:
+    opacity 0.35s,
+    visibility 0s 0.35s;
 }
-.capa {
-  position: fixed;
-  inset: 0;
-  display: grid;
-  place-content: safe center;
-  justify-items: center;
-  gap: 18px;
-  padding: 24px;
-  overflow: auto;
-  text-align: center;
-  background: linear-gradient(var(--ceu) 78%, #73bf2e 78% 80%, var(--palha) 80%);
+.abertura > * {
+  position: absolute;
+  left: 50%;
+  translate: -50% -50%;
 }
-.capa[hidden] {
-  display: none;
+.ceu,
+.chao {
+  left: 0;
+  width: 100%;
+  translate: none;
 }
-.capa img {
-  image-rendering: pixelated;
+.ceu {
+  top: 0;
+  height: 100%;
+  background: url("../flappy/artes/background-day.png") 0 0 / calc(393 * var(--u)) calc(700 * var(--u)) repeat-x;
 }
-h1 {
-  margin: 0;
-  color: #fff;
-  font-size: clamp(42px, 8vw, 88px);
-  line-height: 1;
-  letter-spacing: -0.02em;
-  text-shadow: 0 5px 0 var(--marrom);
+.chao {
+  top: calc(610 * var(--u));
+  height: calc(90 * var(--u));
+  background: url("../flappy/artes/base.png") 0 0 / calc(336 * var(--u)) calc(90 * var(--u)) repeat-x;
+  animation: chao 2.1s linear infinite;
 }
-p {
-  max-width: 36ch;
-  margin: 0;
+.flappy,
+.hands {
+  height: calc(154 * var(--u));
 }
-.jogar,
-.toque button {
-  border: 4px solid var(--marrom);
-  border-radius: 10px;
-  background: var(--laranja);
-  color: #fff;
-  font: inherit;
-  cursor: pointer;
+.flappy {
+  top: calc(82 * var(--u));
 }
-.jogar {
-  min-width: 210px;
-  padding: 14px 30px;
-  font-size: 22px;
+.hands {
+  top: calc(181 * var(--u));
 }
-.jogar:disabled {
-  background: #9a8f63;
-  cursor: progress;
+.passaro {
+  top: calc(350 * var(--u));
+  width: calc(102 * var(--u));
+  height: calc(72 * var(--u));
+  background: url("../flappy/artes/yellowbird-midflap.png") 0 0 / 100% 100%;
+  animation:
+    asas 0.33s step-end infinite,
+    flutua 1.3s ease-in-out infinite alternate;
 }
-.jogar:focus-visible,
-a:focus-visible {
-  outline: 4px solid #fff;
-  outline-offset: 3px;
+.aviso {
+  top: calc(647 * var(--u));
+  height: calc(42 * var(--u));
+  z-index: 1;
 }
-dl {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  margin: 0;
+.barra {
+  top: calc(674 * var(--u));
+  width: calc(412 * var(--u));
+  height: calc(36 * var(--u));
+  border: calc(3 * var(--u)) solid var(--marrom);
+  outline: calc(3 * var(--u)) solid #fdfefd;
+  outline-offset: calc(-6 * var(--u));
+  background: var(--marrom);
 }
-dl div {
-  padding: 8px 14px;
-  border-radius: 10px;
-  background: var(--palha);
+.barra i {
+  position: absolute;
+  inset: calc(3 * var(--u));
+  background: linear-gradient(#9ce659 38%, #73bf2e 38%);
+  transform: scaleX(var(--pronto, 0.04));
+  transform-origin: 0 50%;
+  transition: transform 0.5s steps(8);
 }
-dt {
-  font-size: 14px;
+@keyframes chao {
+  to {
+    background-position-x: calc(-336 * var(--u));
+  }
 }
-dd {
-  margin: 0;
-  font-weight: 800;
+@keyframes asas {
+  0% {
+    background-image: url("../flappy/artes/yellowbird-upflap.png");
+  }
+  25%,
+  75% {
+    background-image: url("../flappy/artes/yellowbird-midflap.png");
+  }
+  50% {
+    background-image: url("../flappy/artes/yellowbird-downflap.png");
+  }
 }
-a {
-  color: inherit;
+@keyframes flutua {
+  to {
+    transform: translateY(calc(-26 * var(--u)));
+  }
 }
+@media (prefers-reduced-motion: reduce) {
+  .chao,
+  .passaro {
+    animation: none;
+  }
+}
+
+/* ---------- Botões de toque, na moldura dos botões do jogo ---------- */
 .toque {
   display: none;
 }
@@ -119,10 +152,19 @@ a {
     justify-content: space-between;
     pointer-events: none;
   }
-  .toque button {
-    padding: 14px 18px;
-    pointer-events: auto;
-    touch-action: none;
-    user-select: none;
-  }
+}
+.toque button {
+  padding: 12px 18px;
+  border: 0;
+  background: var(--laranja);
+  box-shadow:
+    0 0 0 4px #fdfefd,
+    0 0 0 8px var(--marrom),
+    0 4px 0 8px var(--marrom);
+  color: #fff;
+  font: 800 16px/1.2 ui-monospace, Consolas, monospace;
+  text-transform: uppercase;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
 }
