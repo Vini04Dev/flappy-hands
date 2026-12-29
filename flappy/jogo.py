@@ -178,13 +178,13 @@ class Jogo:
 
     def apertar(self, botao):
         """O que cada botão faz."""
+        if self.estado == "pausa" and botao != "continuar":  # largou a partida: o que ela rendeu fica
+            self._guardar_partida()
         if botao == "jogar":
             self.comecar()
         elif botao == "continuar":
             self._mudar("voando")
         elif botao in ("inicio", "loja", "pausa"):
-            if self.estado == "pausa":  # largou a partida: o que ela rendeu fica
-                self._guardar_partida()
             if botao == "inicio":
                 self.mundo, self.particulas = Mundo(largura=self.largura), []
             self._mudar(botao)

@@ -70,6 +70,13 @@ class Telas(unittest.TestCase):
         self.clicar("continuar")
         self.assertEqual(self.jogo.estado, "voando")
 
+    def test_recomecar_na_pausa_guarda_o_que_a_partida_rendeu(self):
+        self.jogo.comecar()
+        self.jogo.mundo.dinheiro, self.jogo.mundo.pontos = 5, 7
+        self.jogo.apertar("pausa")
+        self.jogo.apertar("jogar")
+        self.assertEqual((self.jogo.progresso.dinheiro, self.jogo.progresso.recorde), (5, 7))
+
     def test_no_voo_o_clique_nao_faz_nada(self):
         self.jogo.comecar()
         self.camera.novos = {"clicar"}
