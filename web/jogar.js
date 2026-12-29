@@ -1,4 +1,4 @@
-// Roda o jogo em Python dentro do navegador, com o Pyodide. O código é o mesmo da versão de computador.
+// Roda o jogo em Python dentro do navegador, com o Pyodide. O código é o mesmo da versão de computador
 import { loadPyodide } from 'https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.mjs';
 
 const MODULOS = ['__init__', 'camera', 'cursor', 'desenho', 'gestos', 'jogo', 'loja', 'mundo', 'pixel', 'sons'];
@@ -55,7 +55,7 @@ function jogar(python) {
   canvas.focus();
 }
 
-// Botões de toque: valem como as teclas do teclado.
+// Botões de toque: valem como as teclas do teclado
 for (const tecla of document.querySelectorAll('[data-codigo]')) {
   const enviar = tipo => evento => {
     evento.preventDefault();

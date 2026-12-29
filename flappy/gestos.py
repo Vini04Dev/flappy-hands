@@ -12,7 +12,7 @@ POLEGAR, INDICADOR = 4, 8
 DEDOS = {"indicador": 8, "medio": 12, "anelar": 16, "minimo": 20}
 
 PINCA_FECHA, PINCA_ABRE = 0.28, 0.42  # fechada e aberta com folga, medidas em palmas
-# Pulsando rápido, os dedos nem chegam a esses limites: vale também o vaivém entre eles.
+# Pulsando rápido, os dedos nem chegam a esses limites: vale também o vaivém entre eles
 PINCA_PERTO = 0.45  # acima disso, aproximar os dedos ainda não é pinça
 PULSO_ABRE, PULSO_FECHA = 0.08, 0.10
 QUADROS_PUNHO = 3  # confirma o punho, para não confundir com a passagem para a pinça
@@ -82,7 +82,7 @@ class Leitor:
         self._fechada, self._investiu = 0, False
         esticados = dedos_esticados(pontos)
         abertura = abertura_da_pinca(pontos)
-        # A pinça é só com o polegar e o indicador: com os outros três esticados, não vale.
+        # A pinça é só com o polegar e o indicador: com os outros três esticados, não vale
         levantados = esticados["medio"] and esticados["anelar"] and esticados["minimo"]
         if levantados:
             self._pincando, self._extremo = False, 9

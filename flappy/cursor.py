@@ -6,7 +6,7 @@ from math import dist, exp, hypot, pi
 
 from .gestos import BASE_INDICADOR, BASE_MEDIO, INDICADOR, PUNHO, QUADROS_SEM_MAO
 
-# Movendo a mão, o indicador parece encurtar, mas segue reto. No clique ele encurta e dobra.
+# Movendo a mão, o indicador parece encurtar, mas segue reto. No clique ele encurta e dobra
 DEDO_RETO, DEDO_DOBRADO = 0.93, 0.82  # 1 é uma linha perfeita, da base à ponta
 DEDO_CURTO = 0.72  # em relação ao que tinha levantado
 DEDO_LEVANTADO = 0.5  # em palmas

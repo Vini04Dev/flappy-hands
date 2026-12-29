@@ -62,18 +62,18 @@ class Camera:
             self.estado = "ausente"
 
     def _ler_camera(self, indice):
-        # Sem isto, abrir a câmera pelo Media Foundation pode levar vários segundos.
+        # Sem isto, abrir a câmera pelo Media Foundation pode levar vários segundos
         os.environ.setdefault("OPENCV_VIDEOIO_MSMF_ENABLE_HW_TRANSFORMS", "0")
         import cv2
         import mediapipe as mp
 
         visao = mp.tasks.vision
         opcoes = visao.HandLandmarkerOptions(
-            # Lido como bytes porque o detector não abre caminhos com acento no Windows.
+            # Lido como bytes porque o detector não abre caminhos com acento no Windows
             base_options=mp.tasks.BaseOptions(model_asset_buffer=MODELO.read_bytes()),
             running_mode=visao.RunningMode.VIDEO,
             num_hands=1,
-            # Baixos para não largar a mão quando ela borra num movimento rápido, e achar logo de novo.
+            # Baixos para não largar a mão quando ela borra num movimento rápido, e achar logo de novo
             min_hand_detection_confidence=0.3,
             min_hand_presence_confidence=0.3,
             min_tracking_confidence=0.3,
@@ -95,7 +95,7 @@ class Camera:
                     agora = time.perf_counter()
                     fps, antes = fps + 0.1 * (1 / max(1e-3, agora - antes) - fps), agora
                     imagem = cv2.cvtColor(cv2.flip(quadro, 1), cv2.COLOR_BGR2RGB)
-                    # O modo de vídeo exige um tempo sempre maior que o anterior.
+                    # O modo de vídeo exige um tempo sempre maior que o anterior
                     ultimo = max(ultimo + 1, int((time.monotonic() - inicio) * 1000))
                     achado = detector.detect_for_video(
                         mp.Image(image_format=mp.ImageFormat.SRGB, data=imagem), ultimo

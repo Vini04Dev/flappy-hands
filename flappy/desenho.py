@@ -21,7 +21,7 @@ ALTURA_PAINEL = ALTURA - CHAO
 ALTURA_LATERAL = 800  # a câmera, ao lado do jogo
 CINZA = (150, 140, 110)
 AZUL = (90, 175, 220)
-# A árvore da loja: o caminho de cada nó, da origem até ele, contado a partir do meio da tela.
+# A árvore da loja: o caminho de cada nó, da origem até ele, contado a partir do meio da tela
 ARVORE = {
     "ima": [(0, 392), (-60, 332), (-120, 332), (-120, 280)],
     "tanque": [(0, 392), (0, 260)],

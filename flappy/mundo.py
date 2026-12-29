@@ -192,7 +192,7 @@ class Mundo:
         topo, base = meio - abertura / 2, meio + abertura / 2
         rachado = None
         if self.pontos >= 3 and self.sorte.random() < 0.3:
-            # O caminho sem investida continua existindo, só que mais estreito.
+            # O caminho sem investida continua existindo, só que mais estreito
             if self.sorte.random() < 0.5:
                 topo += 25
                 rachado = (topo - ALTURA_RACHADO, topo)

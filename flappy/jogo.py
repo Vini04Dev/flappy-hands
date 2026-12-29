@@ -165,7 +165,7 @@ class Jogo:
             comandos.investir |= "investir" in novos and self.no_estado > ESPERA_CLIQUE
             comandos.planar |= visao.gesto == "aberta"
             return
-        # Fora do voo só vale o indicador: os outros gestos são ignorados.
+        # Fora do voo só vale o indicador: os outros gestos são ignorados
         agora = time.perf_counter()
         self.cursor.seguir(visao, self.janela.jogo.size, agora, dt)
         if self.cursor.lugar is None:

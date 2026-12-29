@@ -5,7 +5,7 @@ import pygame
 MARROM, BRANCO = (85, 48, 6), (253, 254, 253)
 LARANJA, SOMBRA = (230, 97, 29), (189, 79, 23)
 
-# Cinco linhas por letra, como no botão. Só maiúsculas.
+# Cinco linhas por letra, como no botão. Só maiúsculas
 LETRAS = {
     "A": ".##. #..# #### #..# #..#",
     "B": "###. #..# ###. #..# ###.",
@@ -51,7 +51,7 @@ LETRAS = {
     "-": "... ... ### ... ...",
     " ": ".. .. .. .. ..",
 }
-# Letra acentuada: a letra base e os pixels do acento, contados a partir do topo dela.
+# Letra acentuada: a letra base e os pixels do acento, contados a partir do topo dela
 ACENTOS = {
     "Á": ("A", [(2, -3), (1, -2)]),
     "É": ("E", [(2, -3), (1, -2)]),
@@ -64,7 +64,7 @@ ACENTOS = {
     "Õ": ("O", [(1, -3), (3, -3), (0, -2), (2, -2)]),
     "Ç": ("C", [(2, 5), (1, 6)]),
 }
-# Ícones da loja. Cada letra é uma cor de CORES_ICONE.
+# Ícones da loja. Cada letra é uma cor de CORES_ICONE
 CORES_ICONE = {
     "m": MARROM,
     "b": BRANCO,
