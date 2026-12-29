@@ -9,7 +9,7 @@ import pygame
 from .gestos import INDICADOR, LIGACOES, POLEGAR
 from .loja import HABILIDADES, NIVEL_MAXIMO, VIDAS_MAXIMO
 from .mundo import ALTURA, CAMADA, CHAO, CUSTO_INVESTIDA, LARGURA_CANO, PASSARO_X
-from .pixel import BRANCO, ICONES, LARANJA, MARROM, desenhar_icone, escrever, placa
+from .pixel import BRANCO, ICONES, LARANJA, MARROM, SOMBRA, desenhar_icone, escrever, placa
 
 ARTES = Path(__file__).parent / "artes"
 
@@ -18,7 +18,7 @@ VERDE, AMARELO, VERMELHO = (115, 191, 46), (250, 200, 40), (230, 70, 50)
 PALHA, PALHA_ESCURA = (222, 216, 149), (196, 186, 118)
 ALTURA_PAINEL = ALTURA - CHAO
 
-LARGURA_LATERAL, ALTURA_LATERAL = 640, 800  # a câmera, ao lado do jogo
+ALTURA_LATERAL = 800  # a câmera, ao lado do jogo
 CINZA = (150, 140, 110)
 AZUL = (90, 175, 220)
 # A árvore da loja: o caminho de cada nó, da origem até ele, contado a partir do meio da tela.
@@ -179,8 +179,7 @@ class Desenho:
         """Duas camadas na mesma barra: a verde e, por cima, a do turbo. A marca é o mínimo para investir."""
         barra = pygame.Rect(self.meio - 200, CHAO + 52, 400, 24)
         if mundo.turbo_pronto:
-            tamanho, cor = (5, AMARELO) if int(tempo * 6) % 2 else (5, BRANCO)
-            self.texto("Full!", tamanho, (self.meio, CHAO + 33), cor=cor)
+            self.texto("Full!", 5, (self.meio, CHAO + 33), cor=AMARELO if int(tempo * 6) % 2 else BRANCO)
         else:
             self.texto("Energia", 3, (self.meio, CHAO + 37), contorno=None, cor=MARROM)
         pygame.draw.rect(self.tela, MARROM, barra.inflate(12, 12))
@@ -315,7 +314,7 @@ class Desenho:
 
     def _botao(self, area, frase, tamanho, aceso):
         dentro = placa(self.tela, area, AMARELO if aceso else LARANJA)
-        sombra = LARANJA if aceso else (189, 79, 23)
+        sombra = LARANJA if aceso else SOMBRA
         self.texto(frase, tamanho, dentro.center, contorno=None, sombra=sombra, cor=MARROM if aceso else BRANCO)
 
     def inicio(self, progresso, com_camera, foco):

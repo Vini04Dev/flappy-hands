@@ -236,7 +236,7 @@ class Canos(unittest.TestCase):
             jogo = Mundo(random.Random(semente), pontos=semente)
             for i in range(1, 60):
                 jogo._criar_cano(650 + i * m.DISTANCIA)
-            for antes, depois in zip(jogo.canos, jogo.canos[1:], strict=False):
+            for antes, depois in pairwise(jogo.canos):
                 self.assertGreaterEqual(depois.base - depois.topo, 140)
                 self.assertGreater(depois.topo, 0)
                 self.assertLess(depois.base, m.CHAO)

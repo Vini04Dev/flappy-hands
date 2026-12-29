@@ -8,7 +8,7 @@ from js import localStorage
 
 sys.modules["flappy.janela"] = janela  # a do computador depende de uma parte do SDL que não existe aqui
 
-from flappy.jogo import Jogo  # noqa: E402
+from flappy.jogo import Jogo
 
 CHAVE = "flappy-hands"
 PASTA = Path("/progresso")
